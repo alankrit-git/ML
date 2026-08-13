@@ -1,0 +1,8 @@
+## .NET
+bin/
+obj/
+*.user
+.vs/
+
+## Trained model artifacts (regenerated at first run)
+models/

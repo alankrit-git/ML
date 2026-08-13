@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heart Disease Risk Predictor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Heart Disease Risk Predictor</h1>
+      <p class="subtitle">Enter patient vitals to estimate heart disease risk using a machine learning model.</p>
+    </header>
+
+    <div class="disclaimer">
+      <strong>Not medical advice.</strong> This tool is an educational demonstration of machine
+      learning on the UCI Heart Disease dataset. It is <em>not</em> a diagnostic device and must
+      never be used to make real medical decisions. Always consult a qualified healthcare
+      professional.
+    </div>
+
+    <form id="predict-form">
+      <div class="grid">
+        <label>
+          Age (years)
+          <input type="number" name="age" min="1" max="120" value="54" required />
+        </label>
+
+        <label>
+          Sex
+          <select name="sex" required>
+            <option value="1">Male</option>
+            <option value="0">Female</option>
+          </select>
+        </label>
+
+        <label>
+          Chest Pain Type
+          <select name="chestPainType" required>
+            <option value="0">Typical angina</option>
+            <option value="1">Atypical angina</option>
+            <option value="2" selected>Non-anginal pain</option>
+            <option value="3">Asymptomatic</option>
+          </select>
+        </label>
+
+        <label>
+          Resting Blood Pressure (mm Hg)
+          <input type="number" name="restingBloodPressure" min="50" max="250" value="130" required />
+        </label>
+
+        <label>
+          Cholesterol (mg/dl)
+          <input type="number" name="cholesterol" min="50" max="700" value="246" required />
+        </label>
+
+        <label>
+          Fasting Blood Sugar &gt; 120 mg/dl
+          <select name="fastingBloodSugar" required>
+            <option value="0" selected>No</option>
+            <option value="1">Yes</option>
+          </select>
+        </label>
+
+        <label>
+          Resting ECG Result
+          <select name="restingEcg" required>
+            <option value="0">Normal</option>
+            <option value="1" selected>ST-T wave abnormality</option>
+            <option value="2">Left ventricular hypertrophy</option>
+          </select>
+        </label>
+
+        <label>
+          Max Heart Rate Achieved
+          <input type="number" name="maxHeartRate" min="50" max="250" value="150" required />
+        </label>
+
+        <label>
+          Exercise Induced Angina
+          <select name="exerciseInducedAngina" required>
+            <option value="0" selected>No</option>
+            <option value="1">Yes</option>
+          </select>
+        </label>
+
+        <label>
+          Oldpeak (ST depression)
+          <input type="number" step="0.1" name="oldpeak" min="0" max="10" value="1.0" required />
+        </label>
+
+        <label>
+          ST Slope
+          <select name="stSlope" required>
+            <option value="0">Upsloping</option>
+            <option value="1" selected>Flat</option>
+            <option value="2">Downsloping</option>
+          </select>
+        </label>
+
+        <label>
+          Major Vessels Colored by Fluoroscopy
+          <select name="majorVesselsCount" required>
+            <option value="0" selected>0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </label>
+
+        <label>
+          Thalassemia
+          <select name="thalassemia" required>
+            <option value="0">Normal (unrecorded)</option>
+            <option value="1">Fixed defect</option>
+            <option value="2" selected>Normal</option>
+            <option value="3">Reversible defect</option>
+          </select>
+        </label>
+      </div>
+
+      <button type="submit">Predict Risk</button>
+    </form>
+
+    <section id="result" class="result hidden" aria-live="polite"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
